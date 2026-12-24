@@ -251,7 +251,7 @@ def build_detection_set(refs: list[dict], seed: int = 7) -> dict:
         name = f"neg_{i:03d}.jpg"
         cv2.imwrite(str(neg_dir / name), bg, [cv2.IMWRITE_JPEG_QUALITY, 88])
         labels.append({"file": f"negative/{name}", "has_face": False, "box": None, "size": 0})
-    meta = {"seed": seed, "root": str(EVAL_DIR / "detection"), "items": labels}
+    meta = {"seed": seed, "root": "data/eval/detection", "items": labels}
     (EVAL_DIR / "detection" / "labels.json").write_text(json.dumps(meta, indent=2))
     return meta
 

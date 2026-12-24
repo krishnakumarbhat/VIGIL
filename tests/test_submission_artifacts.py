@@ -75,3 +75,25 @@ def test_make_and_run_all_entry_points_exist() -> None:
     runner = (ROOT / "scripts" / "run_all.sh").read_text()
     assert re.search(r"^all:", makefile, re.MULTILINE)
     assert "pytest" in runner and "run_eval.py" in runner and "generate_demo_video.py" in runner
+
+
+def test_readme_table_matches_the_committed_benchmark() -> None:
+    agent = json.loads((OUT / "benchmarks.json").read_text())["benchmarks"]["agent"]
+    readme = (OUT.parent / "README.md").read_text()
+    rows = {
+        cells[0]: cells[1:]
+        for line in readme.splitlines()
+        if line.startswith("|") and len(cells := [c.strip(" *") for c in line.strip("|").split("|")]) == 4
+    }
+    names = ("full_agent", "adaptive_no_forensics", "static_320_detector")
+    assert rows["Wall FPS"] == [f"{agent[n]['wall_fps']:.2f}" for n in names]
+    assert rows["Box F1"] == [f"{agent[n]['f1']:.3f}" for n in names]
+    hits = [sum(agent[n]["event_hits"].values()) for n in names[:2]]
+    assert rows["Reacted to scripted events"][:2] == [f"{h} of 4" for h in hits]
+
+
+def test_detection_labels_work_in_a_fresh_clone() -> None:
+    root = OUT.parent
+    meta = json.loads((root / "data/eval/detection/labels.json").read_text())
+    assert not Path(meta["root"]).is_absolute()
+    assert all((root / meta["root"] / item["file"]).is_file() for item in meta["items"])

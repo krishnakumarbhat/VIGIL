@@ -99,3 +99,7 @@ track	metric	value	notes
 07-opencv-ai-competition-2026	cool_roi_latency_speedup	3.671	stamp=2026-10-22T14:05:22Z oracle 320 ROI vs full 640
 07-opencv-ai-competition-2026	cool_roi_recall_crop	1.0	stamp=2026-10-22T14:05:22Z labelled positives, IoU>=0.5
 07-opencv-ai-competition-2026	cool_arm64_emulated_detection_p50_ms	2886.217	stamp=2026-10-22T14:05:22Z QEMU emulation, not Graviton
+07-opencv-ai-competition-2026	detection_roc_auc	0.9917	stamp=2026-12-24T20:19:17Z synthetic 100-image set
+07-opencv-ai-competition-2026	recognition_roc_auc	1.0	stamp=2026-12-24T20:19:17Z 60 pairs
+07-opencv-ai-competition-2026	full_agent_p50_ms	23.138	stamp=2026-12-24T20:19:17Z 640x360 demo, 4 pinned cores
+07-opencv-ai-competition-2026	full_agent_fps	31.63	stamp=2026-12-24T20:19:17Z

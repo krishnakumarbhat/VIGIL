@@ -1,6 +1,6 @@
 {
   "seed": 7,
-  "root": "/home/pope/Desktop/gpu /hackathons/07-opencv-ai-competition-2026/data/eval/detection",
+  "root": "data/eval/detection",
   "items": [
     {
       "file": "positive/pos_000.jpg",

@@ -191,7 +191,7 @@ def _detection_pass(cfg: VisionConfig, pipeline: FacePipeline) -> dict:
     cpu_latencies = []
     per_image = []
     for item in items:
-        path = Path(meta["root"]) / item["file"]
+        path = (ROOT / "data" / "eval" / "detection") / item["file"]
         frame = cv2.imread(str(path))
         if frame is None:
             continue

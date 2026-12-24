@@ -32,7 +32,7 @@ records the backend in every telemetry row; it does not crash.
 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python3 -m pytest -q tests
 ```
 
-Expected on the build host: **61 passed** (no failures, no skips).
+Expected on the build host: **63 passed** (no failures, no skips).
 
 `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1` is required only because a third-party pytest
 plugin installed in the shared interpreter of the build host fails to import
@@ -75,11 +75,12 @@ exactly 1 escalation at frame 9 of the synthetic trace.
 python3 benchmarks/run_eval.py               # exit 0, writes benchmarks.json/.csv
 ```
 
-Expected headline values on an idle 4-core host: YuNet detection ROC-AUC
-0.9917, full agent 20.22 FPS / 45.04 ms CPU p50, fused pipeline 24.81 FPS /
-36.21 ms p50, event recall 1.00 vs 0.00 for the static baseline. Timings are
-host-sensitive; AUC and recall are deterministic. The JSON retains per-repetition
-spread and the load average that was measured.
+Values of the committed run (x86_64, 4 pinned cores): YuNet detection ROC-AUC
+0.9917, full agent 31.63 FPS / 22.78 ms CPU p50, 4 of 4 scripted events. The
+plain detector gets `event_recall` 0.0 by definition, because it has no forensic
+scan and cannot escalate. Timings depend on the computer. Event recall does too:
+the agent skips scans when a frame uses up its CPU budget. The JSON keeps the
+spread of the repetitions and the load average.
 
 ## 5. Local optimisation evidence (x86 proxies, not COOL)
 

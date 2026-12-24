@@ -4,7 +4,7 @@
 
 **OpenCV AI Competition 2026 · Track 07 · Agentic Vision**
 
-![Tests](https://img.shields.io/badge/tests-61%20passing-brightgreen)
+[![tests](https://github.com/krishnakumarbhat/VIGIL/actions/workflows/tests.yml/badge.svg)](https://github.com/krishnakumarbhat/VIGIL/actions/workflows/tests.yml)
 ![OpenCV](https://img.shields.io/badge/OpenCV-5.0.0-blue)
 ![Python](https://img.shields.io/badge/python-3.10-3776ab)
 ![COOL](https://img.shields.io/badge/COOL-not%20claimed-lightgrey)
@@ -15,9 +15,10 @@ is not good enough: a resolution ladder, ROI zoom, forensic re-scan, rollback
 when verification fails, and human escalation after persistent ambiguity. Every
 frame emits one Pydantic-validated JSON record.
 
-> On the same 288-frame clip, a static 320 px detector runs at **216 FPS and
-> catches 0 %** of the scripted events. VIGIL-5 runs at **24.8 FPS and catches
-> 100 %**, with 36 ms CPU p50 per frame. Throughput is not the product metric.
+> On the same 288-frame clip, VIGIL-5 took a second look in **4 of 4** scripted
+> trouble spots (occlusion, fast entry, low light, blur) and still ran at
+> **31.6 FPS** on four CPU cores. A plain detector is 8 times faster and draws
+> boxes just as well, but it has no way to notice that it should look again.
 
 ![VIGIL-5 agent workflow](outputs/agent_workflow.png)
 
@@ -46,20 +47,28 @@ tied to a file in this repository and a command that regenerates it.
 Host: x86_64, 16 logical CPUs pinned to 0–3, OpenCV threads = 1, 3 repetitions
 per timing block. Full methodology and spread: `outputs/benchmarks.json`.
 
-| Metric | VIGIL-5 (fused) | Static 320 px baseline |
-|---|---:|---:|
-| **Event recall** | **1.00** | **0.00** |
-| Wall FPS | 24.81 | 216.33 |
-| CPU p50 / p95 | 36.21 / 85.12 ms | 4.51 / 5.61 ms |
-| Box F1 | 0.7303 | 0.7527 |
-| Identity accuracy | 0.999 | — |
-| Detection ROC-AUC | 0.9917 | — |
-| Face recognition TAR @ FAR 1e-2 | 1.000 (60 pairs) | — |
-| RSS after models | 134.15 MB | — |
+| Metric | VIGIL-5 | Without forensic scan | Static 320 px detector |
+|---|---:|---:|---:|
+| Reacted to scripted events | **4 of 4** | 1 of 4 | cannot react |
+| Wall FPS | 31.63 | 31.37 | 265.30 |
+| CPU p50 / p95 | 22.78 / 59.53 ms | 24.31 / 48.69 ms | 3.78 / 4.32 ms |
+| Box F1 | 0.731 | 0.739 | 0.753 |
+| Identity accuracy | 1.000 | 1.000 | not measured |
+| False triggers | 1.0 % of quiet frames | 0.5 % | none |
 
-Full agent without the fused pipeline: 20.22 FPS, 45.04 ms CPU p50, same event
-recall. The 8.7× faster baseline misses every scripted event — occlusion, fast
-entry, low light, blur — because it never asks for a better view.
+Detection ROC-AUC is 0.9917 on 100 synthetic images. Face recognition reaches a
+true accept rate of 1.000 at a false accept rate of 1e-2, on only 60 pairs.
+
+**How to read this:**
+
+- "Reacted" means that the agent started a forensic scan or called a human inside
+  the event window. The plain detector has neither, so its score in
+  `benchmarks.json` (`event_recall` 0.0) is zero by definition. It is not a
+  measurement of how well it sees.
+- For pure boxes the plain detector is slightly better and much faster.
+- The agent has a CPU budget of 100 ms per frame. On a slow or busy computer it
+  skips scans: an earlier run at 10 FPS reacted to 3 of 4 events.
+- It is one synthetic clip of 12 seconds. Real footage is not tested.
 
 The demo run itself (`outputs/telemetry/demo.jsonl`, 288 frames) measured 158.6 ms
 mean latency on a host under load average ≈ 47, with **1 forensic frame, 2
@@ -129,7 +138,7 @@ curl -L -o data/models/face_recognition_sface_2021dec.onnx \
 ```
 
 ```bash
-# tests: 61 passing
+# tests: 63 passing
 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python3 -m pytest -q tests
 
 # regenerate the 288-frame demo, annotated MP4, telemetry and summary
@@ -167,7 +176,7 @@ pytest plugin fails to import; the project has no such dependency.
 | `src/generate_demo_video.py` | Composes the synthetic clip, enrolls the gallery, runs the agent |
 | `benchmarks/` | `run_eval.py` (quality + latency), `cool_local.py` (x86 levers), `arch_probe.py` (x86 + emulated aarch64) |
 | `aws/` | Lambda handler, Dockerfiles, ECS task definitions, Terraform, CloudFormation, COOL guard |
-| `tests/` | 61 tests: agent, perception, engine, telemetry, cloud, AWS assets, artefacts |
+| `tests/` | 63 tests: agent, perception, engine, telemetry, cloud, AWS assets, artefacts |
 | `outputs/` | Report, trace, telemetry, benchmarks, diagrams, videos |
 | `scripts/` | `run_all.sh`, trace/diagram/video generators, arm64 probe |
 

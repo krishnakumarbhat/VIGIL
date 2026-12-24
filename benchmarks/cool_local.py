@@ -189,7 +189,7 @@ def spoof_roi_benchmark(limit: int = 40) -> dict:
     full_lat, roi_lat = [], []
     full_hits = roi_hits = 0
     for item in items:
-        frame = cv2.imread(str(Path(meta["root"]) / item["file"]))
+        frame = cv2.imread(str((ROOT / "data" / "eval" / "detection") / item["file"]))
         if frame is None:
             continue
         h, w = frame.shape[:2]
