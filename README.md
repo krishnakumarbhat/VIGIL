@@ -233,3 +233,8 @@ Stated explicitly, because the report and the repository must agree:
 
 **Competition:** OpenCV AI Competition 2026, Track 07 (powered by AWS).
 **Awards entered:** Agentic Vision. **COOL:** not entered.
+
+## License
+
+The code in this repository is under the MIT License, see [LICENSE](LICENSE).
+Models, images and videos from other authors keep their own terms.
