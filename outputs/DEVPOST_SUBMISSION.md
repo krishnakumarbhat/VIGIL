@@ -8,6 +8,21 @@ COOL **62/100 — the COOL award is *not* claimed** (the 30-point verified-Gravi
 criterion is **not demonstrated** on this host; see verified optimisation levers in
 §4 and the honesty caveat in §4.1).
 
+> **Correction, 25 December 2026. Please read this before the numbers below.**
+>
+> - "Event recall 1.0 against 0.0" is not a fair comparison. An event counts when the agent
+>   starts a forensic scan or calls a human. The static detector can do neither, so its 0.0 is
+>   there by definition. It says nothing about how well that detector sees.
+> - Measured again (3 repetitions): the full agent reacts to 4 of 4 scripted events at 31.6 FPS.
+>   The static detector draws slightly better boxes (F1 0.753 against 0.731) and is about
+>   8 times faster (265 FPS).
+> - The row "Full agent + fused pipeline" (24.81 FPS) is not in `outputs/benchmarks.json`, and the
+>   agent in `src/` has no fused pipeline. The "3.5x" claims have no measured time to compare with:
+>   `outputs/cool_optimisations.json` holds only the fused chain alone (5.27 ms). Please ignore both.
+> - All of this comes from one synthetic clip of 12 seconds.
+>
+> The table in `README.md` has the current numbers. The text below is the original submission.
+
 Every number below was produced by a script in this repository on the host described in §5.
 Nothing is copied from a leaderboard, and no Arm speedup is claimed beyond emulated probing.
 `outputs/cool_evidence.json` is the machine-readable provenance record;

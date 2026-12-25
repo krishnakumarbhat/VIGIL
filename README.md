@@ -35,8 +35,8 @@ frame emits one Pydantic-validated JSON record.
 | **[`TESTING.md`](TESTING.md)** | Pinned deps, exact commands, expected outputs | 2 min |
 | **[`outputs/cool_evidence.json`](outputs/cool_evidence.json)** | Why no COOL/Graviton claim is made (honest probe, not assertion) | 2 min |
 
-`outputs/DEVPOST_SUBMISSION.md` is the primary document. Every number in it is
-tied to a file in this repository and a command that regenerates it.
+`outputs/DEVPOST_SUBMISSION.md` is the original submission. Some of its numbers were
+corrected later: read the note at its top, or use the table below.
 
 ![VIGIL-5 demo preview](outputs/preview.gif)
 
